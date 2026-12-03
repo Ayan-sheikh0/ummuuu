@@ -17,10 +17,12 @@ export default function PhotoReveal({ src, mode, caption, watermark, alt }) {
     const image = img.current
     const backdrop = bgImg.current
     const ctx = canvas.getContext('2d')
+    if (!ctx) return
     const D = Math.min(window.devicePixelRatio || 1, 2)
     let raf = 0
     let P = []
     let t0 = 0
+    let stopAt = 0
     let cw = 0
     let ch = 0
     let doneFlag = false
@@ -52,6 +54,7 @@ export default function PhotoReveal({ src, mode, caption, watermark, alt }) {
     }
 
     const init = () => {
+      if (!o.naturalWidth || !o.naturalHeight) return false
       cw = container.clientWidth || window.innerWidth
       ch = container.clientHeight || window.innerHeight
       canvas.width = cw * D
@@ -96,16 +99,25 @@ export default function PhotoReveal({ src, mode, caption, watermark, alt }) {
       image.style.opacity = mode === 1 ? 0 : 1
       image.style.clipPath = mode === 2 ? 'circle(0% at 50% 50%)' : 'none'
       if (backdrop) backdrop.style.opacity = 0
+      return true
     }
 
     const draw = (now) => {
       const t = now - t0
+      // Once the reveal has settled, stop the loop instead of burning frames forever.
+      // Check before clearing so the final frame stays on screen.
+      if (stopAt && t > stopAt) {
+        raf = 0
+        return
+      }
+
       ctx.clearRect(0, 0, cw, ch)
       ctx.globalCompositeOperation = 'lighter'
 
       const rv = t > 3400 ? Math.min((t - 3400) / 1700, 1) : 0
       if (rv > 0.7 && !doneFlag) {
         doneFlag = true
+        stopAt = t + 1600
         setRevealed(true)
       }
 
@@ -161,12 +173,13 @@ export default function PhotoReveal({ src, mode, caption, watermark, alt }) {
     const start = () => {
       if (cancelled) return
       cancelAnimationFrame(raf)
-      init()
-      raf = requestAnimationFrame(draw)
+      stopAt = 0
+      if (init()) raf = requestAnimationFrame(draw)
     }
 
     o.onload = start
     o.src = src
+    if (o.complete && o.naturalWidth) start()
     replay.current = () => {
       if (P.length) start()
     }
@@ -189,7 +202,12 @@ export default function PhotoReveal({ src, mode, caption, watermark, alt }) {
       onClick={() => replay.current?.()}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') replay.current?.() }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          replay.current?.()
+        }
+      }}
       aria-label={`${alt}. Tap anywhere to replay particle reveal.`}
       className="fixed inset-0 w-screen h-[100dvh] z-[5] overflow-hidden cursor-pointer select-none bg-[#110617]"
     >

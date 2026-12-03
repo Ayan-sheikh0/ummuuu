@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Effects from './components/Effects.jsx'
@@ -17,6 +17,7 @@ const base = import.meta.env.BASE_URL
 
 export default function App() {
   const location = useLocation()
+  const mainRef = useRef(null)
   const isPhoto = location.pathname === '/memories-one' || location.pathname === '/memories-two'
   const showVideo = !isPhoto && location.pathname !== '/final'
 
@@ -24,6 +25,7 @@ export default function App() {
     document.body.classList.toggle('night', location.pathname === '/final')
     const r = ROUTES.find((x) => x.path === location.pathname)
     document.title = (r ? r.label : 'Salgirah Mubarak') + ' · ذہنش ❤️'
+    if (mainRef.current) mainRef.current.scrollTop = 0
   }, [location.pathname])
 
   return (
@@ -31,7 +33,7 @@ export default function App() {
       <AnimatePresence>{showVideo && <PageVideo key="page-video" />}</AnimatePresence>
       <Effects subtleGarden={isPhoto} />
       <TopBar />
-      <main className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain flex px-3.5 sm:px-4 py-2">
+      <main ref={mainRef} className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain flex px-3.5 sm:px-4 py-2">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}

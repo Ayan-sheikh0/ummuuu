@@ -18,7 +18,7 @@ export function TopBar() {
 
         <div className="flex items-center gap-2">
           <MusicPlayer />
-          <button className="ib" aria-label="Menu" onClick={() => setOpen(!open)}>
+          <button type="button" className="ib" aria-label="Menu" onClick={() => setOpen(!open)}>
             <svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h11" />
             </svg>
@@ -66,6 +66,7 @@ export function BottomBar() {
   return (
     <footer className="relative z-30 flex items-center justify-between px-4 py-3">
       <button
+        type="button"
         className="ib"
         aria-label="Previous page"
         disabled={i <= 0}
@@ -79,6 +80,7 @@ export function BottomBar() {
       <div className="glass px-3.5 py-2 rounded-full flex items-center gap-1.5" aria-label="Page progress">
         {ROUTES.map((r, idx) => (
           <button
+            type="button"
             key={r.path}
             aria-label={`Go to ${r.label}`}
             onClick={() => nav(r.path)}
@@ -92,6 +94,7 @@ export function BottomBar() {
       </div>
 
       <button
+        type="button"
         className="ib"
         aria-label="Next page"
         disabled={i < 0 || i >= ROUTES.length - 1}

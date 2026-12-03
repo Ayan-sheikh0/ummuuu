@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import Cake from '../components/Cake.jsx'
+import Cake, { CANDLE_XS } from '../components/Cake.jsx'
 import { TulipIcon } from '../components/Tulips.jsx'
 import { burst } from '../fx.js'
 import { FINAL_WISHES } from '../data/content.js'
 
-const XS = [142, 161, 180, 199, 218]
 const TOTAL_SEC = 5
 
 export default function Final() {
@@ -25,7 +24,7 @@ export default function Final() {
     setCountdown(0)
     setOut(true)
     setSmoke(
-      XS.flatMap((x, i) =>
+      CANDLE_XS.flatMap((x, i) =>
         [0, 1].map((k) => ({
           id: `${i}-${k}-${Date.now()}`,
           x,

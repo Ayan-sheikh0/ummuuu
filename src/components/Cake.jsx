@@ -1,4 +1,4 @@
-const XS = [142, 161, 180, 199, 218]
+export const CANDLE_XS = [142, 161, 180, 199, 218]
 const COLORS = ['#fce4ec', '#f9eadf', '#fff6f0', '#fce4ec', '#f9eadf']
 
 export default function Cake({ smoke }) {
@@ -87,7 +87,7 @@ export default function Cake({ smoke }) {
       ))}
 
       {/* Five candles + layered flames */}
-      {XS.map((x, i) => (
+      {CANDLE_XS.map((x, i) => (
         <g key={x}>
           <ellipse cx={x} cy="107" rx="5" ry="1.8" fill="#f4c694" opacity="0.85" />
           <rect x={x - 3.6} y="68" width="7.2" height="39" rx="2.5" fill={COLORS[i]} />
