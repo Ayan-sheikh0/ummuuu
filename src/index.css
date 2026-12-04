@@ -415,3 +415,55 @@ button:focus-visible, a:focus-visible {
     transition-duration: 0.01s !important;
   }
 }
+
+/* ---- Mobile performance mode: keep the vibe but drop the expensive work ---- */
+@media (max-width: 640px) {
+  /* backdrop-filter over animated layers is the #1 cause of mobile jank.
+     Fall back to richer opaque glass so text stays readable without the blur. */
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(34, 14, 40, 0.82);
+  }
+
+  .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(42, 18, 48, 0.92);
+  }
+
+  .paper {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(165deg, rgba(44, 18, 49, 0.96), rgba(29, 12, 36, 0.97));
+  }
+
+  .fcard .f,
+  .fcard .b {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Fewer butterflies + no per-element drop-shadow filters (very costly while animating). */
+  .bfly-wrap .bfly-flight:nth-child(n + 4) {
+    display: none;
+  }
+
+  .bfly-wrap svg {
+    filter: none !important;
+  }
+
+  /* Stop the endless tulip sway layers; static tulips still look lovely. */
+  .tulip-sway {
+    animation: none !important;
+  }
+
+  /* Cheaper decorative spotlights. */
+  .blur-3xl {
+    filter: blur(28px) !important;
+  }
+
+  .blur-2xl {
+    filter: blur(12px) !important;
+  }
+}

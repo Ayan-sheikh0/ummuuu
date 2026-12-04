@@ -31,7 +31,9 @@ export default function App() {
   return (
     <div className="h-[100dvh] flex flex-col relative">
       <AnimatePresence>{showVideo && <PageVideo key="page-video" />}</AnimatePresence>
-      <Effects subtleGarden={isPhoto} />
+      {/* PhotoReveal paints a full opaque screen over the background, so skip the
+          ambient effects there instead of animating frames nobody can see. */}
+      {!isPhoto && <Effects />}
       <TopBar />
       <main ref={mainRef} className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain flex px-3.5 sm:px-4 py-2">
         <AnimatePresence mode="wait">

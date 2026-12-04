@@ -18,7 +18,8 @@ export default function PhotoReveal({ src, mode, caption, watermark, alt }) {
     const backdrop = bgImg.current
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-    const D = Math.min(window.devicePixelRatio || 1, 2)
+    const isMobile = window.matchMedia('(max-width: 640px)').matches
+    const D = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2)
     let raf = 0
     let P = []
     let t0 = 0
@@ -61,7 +62,7 @@ export default function PhotoReveal({ src, mode, caption, watermark, alt }) {
       canvas.height = ch * D
       ctx.setTransform(D, 0, 0, D, 0, 0)
 
-      const gw = cw < 520 ? 24 : 32
+      const gw = isMobile ? 18 : cw < 520 ? 24 : 32
       const gh = Math.max(16, Math.round((gw * o.height) / o.width))
       const oc = document.createElement('canvas')
       oc.width = gw
@@ -150,13 +151,16 @@ export default function PhotoReveal({ src, mode, caption, watermark, alt }) {
         if (al <= 0.01) continue
         ctx.fillStyle = `rgba(${p.c},${al})`
         ctx.beginPath()
-        ctx.arc(px, py, 2.3, 0, 6.283)
+        ctx.arc(px, py, isMobile ? 2.6 : 2.3, 0, 6.283)
         ctx.fill()
 
-        ctx.fillStyle = `rgba(255,214,222,${al * 0.2})`
-        ctx.beginPath()
-        ctx.arc(px, py, 6, 0, 6.283)
-        ctx.fill()
+        // The soft halo doubles the per-particle draw calls; skip it on phones.
+        if (!isMobile) {
+          ctx.fillStyle = `rgba(255,214,222,${al * 0.2})`
+          ctx.beginPath()
+          ctx.arc(px, py, 6, 0, 6.283)
+          ctx.fill()
+        }
       }
 
       if (mode === 1) {

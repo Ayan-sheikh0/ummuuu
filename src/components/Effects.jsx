@@ -17,11 +17,15 @@ export default function Effects({ subtleGarden = false }) {
     const fc = fgCanvas.getContext('2d')
     if (!bx || !fc) return
 
-    const D = Math.min(window.devicePixelRatio || 1, 2)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const isMobile = window.matchMedia('(max-width: 640px)').matches
+    // Smaller backing buffers + fewer, slower particles keep phones at a steady frame rate.
+    const D = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2)
     let W = 0
     let H = 0
     let raf = 0
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const frameInterval = isMobile ? 1000 / 30 : 0
+    let lastDraw = 0
 
     const resize = () => {
       W = window.innerWidth
@@ -34,7 +38,8 @@ export default function Effects({ subtleGarden = false }) {
     resize()
 
     const glyphs = ['♥', '✦', '✿']
-    const floaters = Array.from({ length: reduce ? 0 : 24 }, () => ({
+    const floaterCount = reduce ? 0 : isMobile ? 10 : 24
+    const floaters = Array.from({ length: floaterCount }, () => ({
       x: Math.random() * W,
       y: Math.random() * H,
       s: 8 + Math.random() * 11,
@@ -44,6 +49,11 @@ export default function Effects({ subtleGarden = false }) {
     }))
 
     const loop = (t) => {
+      if (frameInterval && t - lastDraw < frameInterval) {
+        raf = requestAnimationFrame(loop)
+        return
+      }
+      lastDraw = t
       const night = document.body.classList.contains('night')
 
       bx.setTransform(D, 0, 0, D, 0, 0)
