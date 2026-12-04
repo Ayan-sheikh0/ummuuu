@@ -66,10 +66,10 @@ const BUTTERFLIES = [
 export default function Butterflies() {
   return (
     <div className="bfly-wrap" aria-hidden="true">
-      {BUTTERFLIES.map((b) => (
+      {BUTTERFLIES.map((b, idx) => (
         <div
           key={b.id}
-          className="bfly-flight"
+          className={`bfly-flight ${idx >= 4 ? 'hidden sm:block' : ''}`}
           style={{
             '--x0': b.x0, '--y0': b.y0, '--r0': b.r0,
             '--x1': b.x1, '--y1': b.y1, '--r1': b.r1,
@@ -79,7 +79,7 @@ export default function Butterflies() {
             '--sc': b.sc, '--op': b.op,
           }}
         >
-          <svg width="56" height="56" viewBox="0 0 100 100" className="drop-shadow-[0_4px_10px_rgba(175,76,105,0.22)]">
+          <svg width="56" height="56" viewBox="0 0 100 100" className="sm:drop-shadow-[0_4px_10px_rgba(175,76,105,0.22)]">
             <g className="bfly-wing-l">
               <path d="M50 48 C34 18 8 18 14 42 C18 55 34 55 50 52 Z" fill={b.color1} opacity="0.88" />
               <path d="M50 52 C34 56 20 66 26 80 C32 90 45 78 50 58 Z" fill={b.color2} opacity="0.92" />

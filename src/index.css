@@ -408,6 +408,23 @@ button:focus-visible, a:focus-visible {
   animation: shimmerSweep 3.2s ease-in-out infinite;
 }
 
+@media (max-width: 639px) {
+  .glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(34, 14, 40, 0.78);
+  }
+  .glass-card {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(36, 15, 42, 0.88);
+  }
+  .fcard .f, .fcard .b, .paper {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01s !important;

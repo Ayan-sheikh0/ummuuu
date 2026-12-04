@@ -19,14 +19,16 @@ export default function App() {
   const location = useLocation()
   const mainRef = useRef(null)
   const isPhoto = location.pathname === '/memories-one' || location.pathname === '/memories-two'
-  const showVideo = !isPhoto && location.pathname !== '/final'
+  const isFinal = location.pathname === '/final'
+  const isFullScreen = isPhoto || isFinal
+  const showVideo = !isPhoto && !isFinal
 
   useEffect(() => {
-    document.body.classList.toggle('night', location.pathname === '/final')
+    document.body.classList.toggle('night', isFinal)
     const r = ROUTES.find((x) => x.path === location.pathname)
     document.title = (r ? r.label : 'Salgirah Mubarak') + ' · ذہنش ❤️'
     if (mainRef.current) mainRef.current.scrollTop = 0
-  }, [location.pathname])
+  }, [location.pathname, isFinal])
 
   return (
     <div className="h-[100dvh] flex flex-col relative">
@@ -35,15 +37,20 @@ export default function App() {
           ambient effects there instead of animating frames nobody can see. */}
       {!isPhoto && <Effects />}
       <TopBar />
-      <main ref={mainRef} className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain flex px-3.5 sm:px-4 py-2">
+      <main
+        ref={mainRef}
+        className={`relative z-10 flex-1 min-h-0 flex ${
+          isFullScreen ? 'overflow-hidden p-0' : 'overflow-y-auto overscroll-contain px-3.5 sm:px-4 py-2'
+        }`}
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
             className="flex w-full min-h-full"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.38 }}
+            initial={isFullScreen ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={isFullScreen ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28 }}
           >
             <Routes location={location}>
               <Route path="/" element={<Navigate to="/welcome" replace />} />

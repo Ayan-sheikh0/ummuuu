@@ -7,7 +7,7 @@ export default function Cake({ smoke }) {
       viewBox="0 0 360 350"
       role="img"
       aria-label="Birthday cake with five candles"
-      className="w-full h-full max-h-[62dvh] block overflow-visible drop-shadow-[0_24px_55px_rgba(0,0,0,0.55)]"
+      className="w-full h-full max-h-[62dvh] block overflow-visible sm:drop-shadow-[0_24px_55px_rgba(0,0,0,0.55)]"
     >
       <defs>
         <linearGradient id="standGrad" x1="0" x2="1">
